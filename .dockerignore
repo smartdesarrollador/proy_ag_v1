@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.git
+.gitignore
+*.log
+.angular/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+coverage/
+.env
+.env.local
+README.md

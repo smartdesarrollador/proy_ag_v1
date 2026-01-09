@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  angular-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: angular-app
+    restart: unless-stopped
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    expose:
+      - "4200"
+    stdin_open: true
+    tty: true
+    networks:
+      - global
+
+  # Para producción (usar con --profile production)
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        CONFIGURATION: production
+    container_name: angular-nginx
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - global
+    profiles:
+      - production
+
+networks:
+  global:
+    external: true
