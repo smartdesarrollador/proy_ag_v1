@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="header">
+    <h1>{{isEditMode ? 'Editar Producto' : 'Nuevo Producto'}}</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">Cargando...</div>
+
+  <div *ngIf="error" class="error">{{error}}</div>
+
+  <form [formGroup]="productoForm" (ngSubmit)="onSubmit()" class="form">
+    <div class="form-group">
+      <label for="nombre">Nombre *</label>
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Ingrese el nombre del producto"
+        [class.invalid]="productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched"
+      />
+      <small *ngIf="productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched" class="error-text">
+        {{getErrorMessage('nombre')}}
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        formControlName="descripcion"
+        placeholder="Ingrese la descripción del producto"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="precio">Precio *</label>
+        <input
+          id="precio"
+          type="number"
+          step="0.01"
+          formControlName="precio"
+          placeholder="0.00"
+          [class.invalid]="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched"
+        />
+        <small *ngIf="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched" class="error-text">
+          {{getErrorMessage('precio')}}
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="stock">Stock *</label>
+        <input
+          id="stock"
+          type="number"
+          formControlName="stock"
+          placeholder="0"
+          [class.invalid]="productoForm.get('stock')?.invalid && productoForm.get('stock')?.touched"
+        />
+        <small *ngIf="productoForm.get('stock')?.invalid && productoForm.get('stock')?.touched" class="error-text">
+          {{getErrorMessage('stock')}}
+        </small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          formControlName="activo"
+        />
+        Producto activo
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="cancel()" class="btn btn-secondary">Cancelar</button>
+      <button type="submit" [disabled]="loading" class="btn btn-primary">
+        {{isEditMode ? 'Actualizar' : 'Crear'}}
+      </button>
+    </div>
+  </form>
+</div>
