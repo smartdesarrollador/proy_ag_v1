@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
       target: development
-    container_name: angular-app
+    container_name: angular-app-29-01-2026
     restart: unless-stopped
     volumes:
       - ./:/app
@@ -15,7 +15,7 @@ services:
       - NODE_ENV=development
       - CHOKIDAR_USEPOLLING=true
     expose:
-      - "4200"
+      - '4200'
     stdin_open: true
     tty: true
     networks:
@@ -29,10 +29,10 @@ services:
       target: production
       args:
         CONFIGURATION: production
-    container_name: angular-nginx
+    container_name: angular-nginx-29-01-2026
     restart: unless-stopped
     expose:
-      - "80"
+      - '80'
     networks:
       - global
     profiles:
